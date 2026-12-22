@@ -20,6 +20,10 @@ This repository is the source of truth for NimbleController PCB and KiCad hardwa
 - [Audit log](AUDIT.md)
 - [Repository structure and workflow](REPOSITORY_WORKFLOW.md)
 
+## Active board projects
+
+- [NC-HW-PHTDS-001 — pH + TDS Combined Measurement Board](boards/NC-HW-PHTDS-001/README.md): design in progress; KiCad workspace initialized, schematic wiring and validation pending.
+
 ## Initial baseline
 
-Version `0.1.0` establishes repository governance and documentation only. It does not represent a released PCB, validated schematic, or manufacturing-ready design.
+Version `0.1.0` established repository governance. The current development version is recorded in [VERSION.md](VERSION.md). No board is currently released or manufacturing-ready.

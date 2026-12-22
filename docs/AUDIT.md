@@ -117,3 +117,65 @@ Retrieved and reviewed:
 - `62e1754bc72b681cff0bc5a6221a8b80e302c4b5` — board documentation index.
 
 The documentation index, version and changelog updates are committed after the above board files. Their resulting commit SHAs are recorded in GitHub history.
+
+
+---
+
+## Audit entry — NCPCB-AUD-0003
+
+- **Date:** 2026-12-23
+- **Repository:** `souvikch/NC_PCB`
+- **Target branch:** `main`
+- **Board:** NC-HW-PHTDS-001
+- **Board design revision:** 0.3
+- **Repository development version:** 0.2.0-dev.2
+- **Operation:** First component-level schematic implementation
+- **Status:** Draft committed; KiCad validation and engineering review pending
+
+### Source and design basis
+
+Continued from audit NCPCB-AUD-0002 and the two controller source documents identified there. The implementation follows the documented pH/TDS dual-channel architecture and preserves unresolved voltage, connector, sensor and component identity questions.
+
+### Changes made
+
+- Expanded `ph-tds-combined.kicad_sch` from an empty sheet to a component-level draft.
+- Added custom local symbol definitions for ADS1115, TS5A3157, P-channel MOSFET placeholder, connectors, resistors, capacitors and reverse-polarity protection placeholders.
+- Added two ADS1115 channels. pH ADDR is strapped to GND (0x48); TDS ADDR is strapped to its protected ADC supply (0x49).
+- Added two TS5A3157 NC-to-COM analog signal paths. IN is pulled HIGH by default to select the unused NO throw and isolate the sensor signal.
+- Added two active-low high-side P-channel sensor switch channels with gate series resistors and gate-source pull-ups.
+- Added controller control, power, I2C, sensor-module and ADC ALERT/RDY connectors.
+- Added 10 kΩ ALERT/RDY pull-up placeholders.
+- Added four DNP reverse-polarity protection stage placeholders for the pH module, TDS module, ADS_PH and ADS_TDS power branches.
+- Added local symbol library file and `sym-lib-table`.
+
+### Explicit limitations retained
+
+- D1-D4 are DNP placeholders, not implemented protection circuits.
+- AO3407A-HXY pin numbering (1=G, 2=S, 3=D) is provisional and must be verified against the exact purchased manufacturer datasheet.
+- ADS1115 AIN1 is connected to the sensor module reference pin for future differential use, but that leg has no analog isolation switch in this draft.
+- Exact 3.3 V / 3.4 V voltage-domain compatibility and I2C pull-up voltage remain unresolved.
+- Connector part numbers, mating orientation and final pin numbering remain unapproved.
+- Sensor model, output range, current, source impedance and warm-up behavior remain unverified.
+- No footprints are assigned for the custom symbols.
+
+### Validation evidence
+
+- Schematic text structural check: balanced parentheses and unique UUIDs.
+- KiCad application/parser check: NOT RUN (KiCad CLI unavailable in authoring environment).
+- ERC: NOT RUN.
+- Netlist: NOT GENERATED / NOT VERIFIED.
+- PCB: NOT IMPLEMENTED.
+- DRC: NOT RUN.
+- Bench/manufacturing validation: NOT RUN.
+
+### Commit evidence
+
+- `444551cd0cdad25dcc835f4d503a9a10b17707f6` — initial local schematic symbol library.
+- `577a3b5dc08e4954b501bc13335ebf98f9f5131a` — first component-level schematic draft.
+- `945cb86ef7c129a335524a9a68fa897dc0d5d6e9` — ADC address and ALERT/RDY connector update.
+- `4923f14f5d3d43d771c68755cd62ea36b9504a93` — protection placeholder symbol library update.
+- `ed7951335adbe7249f56630a256549ab48a74a5e` — four independent protection placeholder instances.
+- `79e8a08385e9a39d8980d70b81a134cb1f64d519` — sensor power branch pull-up correction.
+- `0fa29d51542e705cdac4ad11240f6bcdbfe20795` — project symbol library table.
+
+This audit entry records implementation activity only; it does not certify electrical correctness or fabrication readiness.

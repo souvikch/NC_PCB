@@ -1,7 +1,7 @@
 # pH + TDS Combined Measurement Board — Design Specification
 
 - **Board ID:** NC-HW-PHTDS-001
-- **Design revision:** 0.2
+- **Design revision:** 0.3
 - **Lifecycle:** Design in progress
 - **Repository:** `souvikch/NC_PCB`
 - **KiCad project:** `boards/NC-HW-PHTDS-001/ph-tds-combined`
@@ -141,13 +141,21 @@ The following are blocking schematic freeze and/or fabrication release:
 11. Input protection and RC values based on measured signal range/source impedance.
 12. Board outline, mounting, enclosure and connector placement constraints.
 
-## 11. Validation status
+## 11. Schematic implementation status
+
+A first component-level schematic draft is committed at `boards/NC-HW-PHTDS-001/ph-tds-combined.kicad_sch`. It contains the two sensor power-switch channels, two TS5A3157 signal switches, two ADS1115 ADCs, separate power/control/I2C/sensor/ALERT-RDY connectors, ADC address straps (pH ADDR=GND, TDS ADDR=VDD), ALERT/RDY pull-ups and local bypass capacitor symbols.
+
+Four DNP two-pin placeholders mark the independent reverse-polarity protection stages for the pH module, TDS module, pH ADC and TDS ADC. These are not implemented protection circuits and must be replaced with reviewed low-drop circuits before schematic freeze. The AO3407A-HXY symbol pin mapping is provisional (1=G, 2=S, 3=D) and must be checked against the exact purchased manufacturer part. The differential reference is currently connected to AIN1 without a second isolation switch; this is a draft-only connection pending confirmation that the reference leg is safe.
+
+The external ALERT/RDY connector exposes GPIO16/17 signal paths as recorded in the controller pinout. The analog isolation controls remain separate external signals and are not assigned to GPIO16/17.
+
+## 12. Validation status
 
 | Check | Status |
 |---|---|
 | Source-document review | Completed for cited source revisions |
 | Electrical design review | In progress |
-| Symbol/pin-level schematic | Not yet implemented |
+| Symbol/pin-level schematic | Draft implemented; KiCad parse/ERC not yet verified |
 | Netlist verification | Not run |
 | ERC | Not run — KiCad CLI not available in authoring environment |
 | PCB layout | Not implemented |

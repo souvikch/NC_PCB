@@ -179,3 +179,39 @@ Continued from audit NCPCB-AUD-0002 and the two controller source documents iden
 - `0fa29d51542e705cdac4ad11240f6bcdbfe20795` — project symbol library table.
 
 This audit entry records implementation activity only; it does not certify electrical correctness or fabrication readiness.
+
+
+---
+
+## Audit entry — NCPCB-AUD-0004
+
+- **Date:** 2026-12-23
+- **Repository:** `souvikch/NC_PCB`
+- **Target branch:** `main`
+- **Board:** NC-HW-PHTDS-001
+- **Repository development version:** 0.2.0-dev.3
+- **Operation:** Add GitHub Actions automation for KiCad schematic ERC
+- **Status:** Workflow committed; first hosted execution pending
+
+### Changes made
+
+- Added `.github/workflows/kicad-erc.yml`.
+- Workflow triggers on relevant KiCad source/project/library changes for pushes and pull requests, plus manual dispatch.
+- Workflow installs KiCad CLI on `ubuntu-24.04`.
+- Workflow runs schematic ERC with all severities enabled and `--exit-code-violations`.
+- Workflow uploads `erc-report.rpt` as a 90-day artifact, including on failure when the report exists.
+- Updated `docs/boards/NC-HW-PHTDS-001/VALIDATION.md` with CI behavior and status.
+
+### Validation
+
+- Workflow source committed.
+- No GitHub Actions run result has been retrieved or verified during this change.
+- ERC: PENDING FIRST CI EXECUTION.
+- No ERC pass or electrical correctness claim is made.
+
+### Commit evidence
+
+- `b581cfe74db45eafe99b8f966dad1770492add8f` — GitHub Actions KiCad ERC workflow.
+- `a2ec78611efc8edd63c3467a9d44029dfdaf6ab8` — board validation documentation update.
+
+Repository version and changelog updates are committed after the workflow and validation-plan changes.

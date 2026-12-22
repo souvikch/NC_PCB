@@ -4,6 +4,16 @@
 - **Revision:** 0.1
 - **Status:** Planning; no validation executed
 
+## Schematic draft checks
+
+- [x] Add two ADS1115 device symbols and assign distinct address straps in the draft.
+- [x] Add two TS5A3157 analog switches with NC-to-COM signal topology and HIGH default isolation intent.
+- [x] Add two active-low P-channel sensor power-switch channels with gate series/pull-up resistors.
+- [x] Add separate pH/TDS sensor, controller control, I2C and ADC ALERT/RDY connector symbols.
+- [x] Add four DNP reverse-polarity protection placeholders to prevent the protection requirement from being silently omitted.
+- [ ] Review all schematic pin coordinates, labels and nets in KiCad.
+- [ ] Replace DNP protection placeholders with selected circuits and verified footprints.
+
 ## Design-stage checks
 
 - [ ] Verify exact manufacturer datasheets and package drawings for ADS1115, TS5A3157 and AO3407A-HXY.
@@ -48,4 +58,4 @@
 |---|---|---|---|---|---|
 | 2026-12-23 | GitHub source review | Source SHAs listed in design specification | Requirements review | Completed; unresolved items retained | Design specification and ICD |
 
-All KiCad ERC/DRC and physical checks remain **NOT RUN**.
+The source file received a structural text check (balanced parentheses and unique UUIDs) only. This is not a KiCad parser or electrical check. KiCad ERC/DRC and physical checks remain **NOT RUN**.

@@ -29,7 +29,17 @@ Record known electrical and logical interfaces between the combined pH/TDS board
 | LOGIC_3V3 | Output | ADC and analog switch supply | 3.3 V nominal |
 | GND | Reference | Common ground | Grounding/return plan pending review |
 
-## 3. Voltage domains
+## 3. ALERT/RDY connector
+
+The schematic exposes both ADS1115 open-drain ALERT/RDY outputs on a dedicated connector:
+- Pin 1: `PH_ADC_ALERT_RDY` (source pinout GPIO16 / ADC 1 interrupt).
+- Pin 2: `TDS_ADC_ALERT_RDY` (source pinout GPIO17 / ADC 2 interrupt).
+- Pin 3: GND.
+- Pin 4: `LOGIC_3V3_IN` reference supply.
+
+Each ALERT/RDY net has a 10 kΩ pull-up placeholder to `LOGIC_3V3_IN`. Confirm the controller input voltage tolerance and pull-up requirements before wiring.
+
+## 4. Voltage domains
 
 The Sensor Box pinout document records:
 - 12 VDC Sensor Box input.
@@ -46,11 +56,11 @@ These values are not to be treated as interchangeable. Before connecting the boa
 - Decide whether level translation or separate rails are required.
 - Confirm the ground reference and cable return path.
 
-## 4. Connector definition status
+## 5. Connector definition status
 
 Connector manufacturer/series, contact count, pin numbering, mating-face orientation, cable type, wire colours, supply-current ratings and protection are not established by the source pinout. These must be specified before the schematic connector symbols are finalized.
 
-## 5. Source references
+## 6. Source references
 
 1. `souvikch/controller` — `docs/hardware/ph-tds-combined-board.md`, revision 0.1, blob SHA `cb3a023faa61fbdd2911f0d3237c374e4e5b567b`.
 2. `souvikch/controller` — `docs/hardware/controller-sensor-box-pinout-v1.0.md`, revision 1.0.3, blob SHA `984b3f8f6c2cee352e29f95c6c50404ce5c279ff`.

@@ -42,3 +42,30 @@ All notable repository changes are recorded here. Entries distinguish repository
 
 ### Notes
 - This is a development milestone, not a board release or fabrication authorization.
+
+
+## [0.2.0-dev.2] — 2026-12-23
+
+### Added
+- Implemented a first component-level KiCad schematic draft for NC-HW-PHTDS-001.
+- Added a local KiCad symbol library and project symbol-library table.
+- Added two ADS1115 devices with distinct address straps, ALERT/RDY pull-ups and connector exposure.
+- Added two TS5A3157 NC-to-COM analog isolation paths with default-HIGH control pull-ups.
+- Added two active-low P-channel sensor power-switch channels with gate resistors and gate-source pull-ups.
+- Added power, controller-control, I2C, sensor-module and ALERT/RDY connector symbols.
+- Added four DNP placeholders for the required independent reverse-polarity protection stages.
+
+### Validation
+- Schematic text structural check: balanced parentheses; unique UUIDs.
+- KiCad parser/open test: NOT RUN.
+- ERC: NOT RUN.
+- Netlist verification: NOT RUN.
+- PCB layout and DRC: NOT RUN.
+- Datasheet/footprint verification: pending exact purchased parts.
+- Physical/manufacturing validation: NOT RUN.
+
+### Notes
+- DNP protection placeholders are not functional protection circuits.
+- AO3407A-HXY pin assignment remains provisional pending exact manufacturer datasheet verification.
+- Differential AIN1 reference path is not isolated in this draft.
+- This is a schematic development draft, not a fabrication release.

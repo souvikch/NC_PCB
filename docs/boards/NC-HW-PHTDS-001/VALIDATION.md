@@ -52,6 +52,18 @@
 - [ ] Measure noise, settling and leakage in both powered and unpowered sensor states.
 - [ ] Validate differential operation if/when populated.
 
+## Automated ERC
+
+GitHub Actions workflow: [KiCad ERC](../../.github/workflows/kicad-erc.yml)
+
+- Runs on pushes and pull requests that change KiCad schematic/project/library files, and supports manual dispatch.
+- Uses the KiCad CLI installed on an Ubuntu 24.04 GitHub-hosted runner.
+- Runs ERC with all severities enabled and `--exit-code-violations`; any reported violation makes the job fail.
+- Uploads `erc-report.rpt` as a workflow artifact for 90 days, including when ERC fails.
+- This workflow validates the pH/TDS schematic only. It does not run PCB DRC, footprint checks, simulation or hardware tests.
+
+The first run is required to establish whether the current draft passes. No passing status is claimed until GitHub Actions executes it successfully.
+
 ## Execution record
 
 | Date | Tool / instrument | Source commit | Check | Result | Evidence |

@@ -1,15 +1,15 @@
 # Repository Version
 
 - **Repository:** souvikch/NC_PCB
-- **Version:** 0.2.0-dev.2
-- **Status:** Development — first component-level schematic draft
+- **Version:** 0.2.0-dev.3
+- **Status:** Development — automated KiCad ERC CI added
 - **Effective date:** 2026-12-23
 
 ## Scope of this version
 
-Version 0.2.0-dev.2 adds a first component-level schematic draft for NC-HW-PHTDS-001, including the two sensor channels, ADCs, analog switches, connectors, control networks and explicit DNP placeholders for the four required reverse-polarity protection stages.
+Version 0.2.0-dev.3 adds a GitHub Actions workflow that installs KiCad CLI on Ubuntu 24.04, runs schematic ERC for NC-HW-PHTDS-001 on relevant pushes and pull requests, fails the job on reported ERC violations, and uploads the report as a workflow artifact.
 
-The schematic has not been parsed or validated by KiCad in the authoring environment. ERC, netlist verification, PCB layout, DRC, electrical testing and manufacturing validation remain outstanding. This is not a fabrication release.
+The workflow has been committed but its first hosted execution has not yet been observed. No ERC pass is claimed.
 
 ## Version update rule
 

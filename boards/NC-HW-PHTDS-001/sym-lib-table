@@ -1,0 +1,4 @@
+(sym_lib_table
+ (version 7)
+ (lib (name "NC_PHTDS") (type "KiCad") (uri "${KIPRJMOD}/NC_PHTDS.kicad_sym") (options "") (descr "NimbleController pH and TDS board schematic symbols"))
+)

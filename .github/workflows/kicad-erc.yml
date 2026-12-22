@@ -1,0 +1,67 @@
+name: KiCad ERC
+
+on:
+  push:
+    branches:
+      - "**"
+    paths:
+      - "boards/**/*.kicad_sch"
+      - "boards/**/*.kicad_sym"
+      - "boards/**/sym-lib-table"
+      - "boards/**/*.kicad_pro"
+      - ".github/workflows/kicad-erc.yml"
+  pull_request:
+    paths:
+      - "boards/**/*.kicad_sch"
+      - "boards/**/*.kicad_sym"
+      - "boards/**/sym-lib-table"
+      - "boards/**/*.kicad_pro"
+      - ".github/workflows/kicad-erc.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kicad-erc-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  erc:
+    name: Electrical Rules Check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install KiCad CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y kicad
+          kicad-cli version
+
+      - name: Run schematic ERC
+        id: erc
+        shell: bash
+        run: |
+          set -uo pipefail
+          PROJECT_DIR="boards/NC-HW-PHTDS-001"
+          SCHEMATIC="$PROJECT_DIR/ph-tds-combined.kicad_sch"
+          REPORT="$PROJECT_DIR/erc-report.rpt"
+
+          test -s "$SCHEMATIC"
+          kicad-cli sch erc \
+            --severity-all \
+            --exit-code-violations \
+            --output "$REPORT" \
+            "$SCHEMATIC"
+
+      - name: Upload ERC report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kicad-erc-report-${{ github.run_number }}
+          path: boards/NC-HW-PHTDS-001/erc-report.rpt
+          if-no-files-found: warn
+          retention-days: 90

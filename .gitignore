@@ -1,0 +1,22 @@
+# KiCad lock and local state
+*.lck
+*-backups/
+_autosave-*
+*.kicad_prl
+
+# Legacy Eeschema/PCB local state
+*.pro-bak
+*.sch-bak
+*.brd-bak
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary and generated local files
+*.tmp
+*.log
+*.swp
+*.swo

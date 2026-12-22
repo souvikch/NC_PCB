@@ -1,0 +1,51 @@
+# pH + TDS Combined Board — Validation Plan
+
+- **Board ID:** NC-HW-PHTDS-001
+- **Revision:** 0.1
+- **Status:** Planning; no validation executed
+
+## Design-stage checks
+
+- [ ] Verify exact manufacturer datasheets and package drawings for ADS1115, TS5A3157 and AO3407A-HXY.
+- [ ] Verify every symbol pin number against the datasheet.
+- [ ] Verify every footprint pad number against the manufacturer land pattern.
+- [ ] Verify sensor module voltage, current, analog output range and source impedance.
+- [ ] Verify all power domains and I2C pull-up voltage compatibility.
+- [ ] Verify TS5A3157 IN reset default is HIGH.
+- [ ] Verify sensor MOSFET gate defaults OFF during reset/brownout.
+- [ ] Verify the TDS power-control pin's ESP32 boot-strap interaction.
+- [ ] Verify ADS1115 addressing and TCA9548A downstream routing.
+- [ ] Verify ALERT/RDY open-drain pull-ups.
+- [ ] Verify differential common-mode and PGA limits.
+- [ ] Analyze all possible sensor-to-ADC and sensor-to-supply back-power paths.
+
+## KiCad checks
+
+- [ ] Run ERC in the project-target KiCad version.
+- [ ] Resolve all ERC errors and review all warnings.
+- [ ] Generate and inspect the netlist.
+- [ ] Assign and verify footprints.
+- [ ] Run PCB DRC.
+- [ ] Inspect 3D view, connector orientation and mechanical clearances.
+- [ ] Generate Gerbers and drill files only after design review.
+- [ ] Independently inspect manufacturing outputs.
+
+## Bench checks
+
+- [ ] Verify power-branch polarity and current limiting.
+- [ ] Verify both sensor power rails default OFF at reset.
+- [ ] Verify mutual exclusion and break-before-make behavior.
+- [ ] Verify analog paths default disconnected.
+- [ ] Verify each TS5A3157 control state and signal path.
+- [ ] Verify ADC I2C communication and conversion.
+- [ ] Test with a known voltage source before connecting sensor modules.
+- [ ] Measure noise, settling and leakage in both powered and unpowered sensor states.
+- [ ] Validate differential operation if/when populated.
+
+## Execution record
+
+| Date | Tool / instrument | Source commit | Check | Result | Evidence |
+|---|---|---|---|---|---|
+| 2026-12-23 | GitHub source review | Source SHAs listed in design specification | Requirements review | Completed; unresolved items retained | Design specification and ICD |
+
+All KiCad ERC/DRC and physical checks remain **NOT RUN**.

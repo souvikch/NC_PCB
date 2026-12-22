@@ -69,3 +69,17 @@ All notable repository changes are recorded here. Entries distinguish repository
 - AO3407A-HXY pin assignment remains provisional pending exact manufacturer datasheet verification.
 - Differential AIN1 reference path is not isolated in this draft.
 - This is a schematic development draft, not a fabrication release.
+
+
+## [0.2.0-dev.3] — 2026-12-23
+
+### Added
+- Added GitHub Actions workflow `.github/workflows/kicad-erc.yml` for automated KiCad schematic ERC.
+- Workflow runs on relevant KiCad source changes in pushes and pull requests, and supports manual dispatch.
+- Workflow installs KiCad CLI on Ubuntu 24.04, enables all ERC severities, fails on violations, and uploads the ERC report for 90 days.
+- Documented the CI behavior and execution status in the board validation plan.
+
+### Validation
+- Workflow source committed and reviewed for expected triggers, CLI invocation and report artifact handling.
+- GitHub-hosted workflow execution: pending.
+- ERC result: pending first CI run; no pass claimed.

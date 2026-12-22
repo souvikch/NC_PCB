@@ -44,4 +44,14 @@
 
 ### Commit evidence
 
-The commit SHA for this bootstrap is to be appended after the GitHub write operations complete.
+The documentation/bootstrap commits completed in this sequence:
+
+1. `0e508bf56f9ab646b2fd7e2e31509cf968cfe47a` — documentation index
+2. `8560a2fd55189064a38fa3a4dd83b89bbbf90a78` — version baseline
+3. `71f4f47984545eb26609ee25a4696a79e6cf5f4b` — versioning policy
+4. `650bd2bc7458c0eccdf4d418ff35e242aeeb52f8` — changelog
+5. `7982ff18d1ef5a0f13af2675490e44e5fbbdbbe6` — audit record
+6. `646d631ef5d251e2f6b0ce155d0c3085a50cb8ec` — repository workflow
+7. `d9d35b9a25608846f9ddc865f6ea0eff78296cac` — KiCad `.gitignore`
+
+The audit finalization update is committed separately after these entries. The resulting GitHub commit history is the authoritative record of the finalization commit.

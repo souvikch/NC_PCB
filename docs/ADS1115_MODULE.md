@@ -6,6 +6,22 @@
 **Product page:** https://robu.in/product/ads1115-16-bit-adc-4-channel-programmable-gain-amplifier/  
 **Primary silicon reference:** Texas Instruments ADS1113/ADS1114/ADS1115 datasheet (SBAS444), https://www.ti.com/lit/ds/symlink/ads1115.pdf
 
+## Module and shipping specifications
+
+The following physical and listing details are supplied for this breakout product. Shipping dimensions and weight describe the seller's shipping package, not the bare module.
+
+| Parameter | Specification |
+|---|---:|
+| Model No. / Name | ADS1115 |
+| Operating voltage | 2.0–5.5 V |
+| PCB size (L × W) | 28 × 16 mm |
+| Module weight | 2 g |
+| Shipping weight | 0.005 kg (5 g) |
+| Shipping dimensions | 9 × 8 × 5 cm |
+
+*The 2.0–5.5 V operating range is consistent with the ADS1115 IC supply range. Confirm the exact breakout-board implementation and supply requirements before integration. The listed PCB dimensions are product-listing data and should be checked against the physical board before finalizing a footprint.*
+
+
 ![ADS1115 breakout pinout](../images/ads1115-module-pinout.svg)
 
 *Figure 1. Module pinout redrawn from the supplied module photograph. The labels and order shown are for this breakout board, not the bare IC package.*

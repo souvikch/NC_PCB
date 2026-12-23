@@ -8,7 +8,8 @@
 
 - [Design specification](DESIGN_SPECIFICATION.md)
 - [Interface control document](INTERFACE_CONTROL_DOCUMENT.md)
-- [Validation plan and status](VALIDATION.md)\n- [Analogue input selection](ANALOG_INPUT_SELECTION.md)
+- [Validation plan and status](VALIDATION.md)
+- [Analogue input selection](ANALOG_INPUT_SELECTION.md)
 
 ## KiCad source
 

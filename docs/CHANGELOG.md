@@ -97,3 +97,17 @@ All notable repository changes are recorded here. Entries distinguish repository
 - Exact ADS1115 breakout pin order, row spacing, module outline, hole positions and insertion orientation remain unverified; footprint release is blocked pending those dimensions.
 - No schematic, footprint or PCB layout was changed in this milestone.
 - ERC, DRC, mechanical fit and hardware validation: NOT RUN.
+
+
+## [0.2.0-dev.5] — 2026-12-23
+
+### Added
+- Added `docs/ADS1115_MODULE.md`, a module-level ADS1115 technical reference covering pinout, electrical limits, PGA scaling, I²C addressing, ESP32/Wemos wiring, example firmware, input conditioning and PCB integration checks.
+- Added `docs/images/ads1115-module-pinout.svg`, a vector pinout illustration transcribed from the supplied module photograph.
+- Added the ADS1115 reference to the documentation index.
+
+### Validation and limitations
+- Documentation content checked against the Texas Instruments ADS1115 datasheet and TI I²C application report.
+- The supplied breakout module has not been bench-characterized.
+- Exact breakout header geometry, onboard pull-ups, ADDR strap implementation and other board-specific components remain to be verified on the purchased module.
+- No schematic, footprint, PCB layout, ERC, DRC or manufacturing validation was performed.

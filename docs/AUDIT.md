@@ -293,3 +293,28 @@ Commit SHAs are the GitHub commits created for the documentation updates and are
 - `47ec303be2c63bed74bb500d0b5c9dd7a0be5c31` — ADS1115 pinout SVG.
 - `76072438aa66e8fa53972ea1c21f02b3dcceca28` — ADS1115 module reference.
 - Subsequent documentation-index, version, changelog and audit commits are recorded in the GitHub history.
+
+
+---
+
+## Audit entry — NCPCB-AUD-0007
+
+- **Date:** 2026-12-23
+- **Repository:** `souvikch/NC_PCB`
+- **Target branch:** `main`
+- **Repository development version:** 0.2.0-dev.6
+- **Operation:** Add ADS1115 breakout module and shipping specifications
+- **Status:** Documentation updated; physical verification pending
+
+### Source basis
+- User-provided product specifications for model ADS1115.
+
+### Changes made
+- Updated `docs/ADS1115_MODULE.md` with operating voltage (2.0–5.5 V), PCB size (28 × 16 mm), module weight (2 g), shipping weight (0.005 kg) and shipping dimensions (9 × 8 × 5 cm).
+- Explicitly distinguished module dimensions/weight from shipping package dimensions/weight.
+- Updated repository version and changelog.
+
+### Validation and limitations
+- Values were transcribed from the user-provided specifications.
+- PCB size has not been independently measured against the physical module.
+- No schematic, footprint, PCB layout, ERC, DRC, bench or manufacturing validation was performed.

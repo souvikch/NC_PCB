@@ -414,3 +414,36 @@ The owner clarified that divider resistor values are adjustable component values
 ### Engineering note
 
 The divider values are deliberately provisional and can be changed during component selection or tuning. Their exact values, source loading and settling performance are validation/tuning items; they are not blockers to progressing the schematic and PCB design.
+
+
+---
+
+## Audit entry — NCPCB-AUD-0010
+
+- **Date:** 2026-12-23
+- **Repository:** souvikch/NC_PCB
+- **Target branch:** main
+- **Board:** NC-HW-PHTDS-001
+- **Board design revision:** 0.6
+- **Repository development version:** 0.2.0-dev.9
+- **Operation:** Correct KiCad ERC CI toolchain version
+- **Status:** Workflow updated; rerun pending
+
+### Evidence
+
+GitHub Actions run #2 for schematic commit 00a9947d0da52a5c269a9e35fd716724de008dba installed KiCad 7.0.11 from the Ubuntu 24.04 base repository. The kicad-cli sch erc invocation failed with CLI usage showing only the sch export subcommand. The command therefore failed before parsing the schematic and did not produce an ERC report. The failure is not classified as an electrical-rule failure.
+
+### Changes
+
+- Updated .github/workflows/kicad-erc.yml to add the official KiCad 10.0 stable PPA before installing KiCad.
+- Added a CLI capability check using kicad-cli sch erc --help.
+- Updated the validation plan, changelog and repository version.
+
+### Validation
+
+- Workflow YAML content updated; GitHub Actions rerun pending.
+- ERC: NOT YET EXECUTED WITH THE CORRECT CLI.
+- Schematic parser/netlist: NOT VERIFIED.
+- PCB DRC and bench validation: NOT RUN.
+
+This audit entry distinguishes the CI environment failure from circuit validation. No ERC pass or fabrication readiness is claimed.

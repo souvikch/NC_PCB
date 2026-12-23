@@ -368,3 +368,49 @@ The owner approved a jumper-selectable direct or attenuated analogue path for ea
 - Bench validation: NOT RUN.
 
 This entry records the design decision and documentation changes only. It does not certify electrical correctness or fabrication readiness.
+
+
+---
+
+## Audit entry — NCPCB-AUD-0009
+
+- **Date:** 2026-12-23
+- **Repository:** `souvikch/NC_PCB`
+- **Target branch:** `main`
+- **Board:** NC-HW-PHTDS-001
+- **Board design revision:** 0.6
+- **Repository development version:** 0.2.0-dev.8
+- **Operation:** Implement jumper-selectable analogue input scaling in KiCad schematic source
+- **Status:** Schematic source updated; CAD validation pending
+
+### Owner decision
+
+The owner clarified that divider resistor values are adjustable component values and must not hold up continued design. The 18 kΩ / 22 kΩ pair is retained as an initial 1% value set, subject to later measurement and tuning.
+
+### Changes implemented
+
+- Added JP-PH and JP-TDS, independent 1×3, 2.54 mm through-hole jumper headers.
+- Added R9/R11=18 kΩ (divider top) and R10/R12=22 kΩ (divider bottom), 0603 footprints.
+- Added independent PH and TDS RAW, DIVIDED and SELECTED signal nets.
+- Connected each raw sensor output to its direct jumper input and divider top.
+- Connected each divider midpoint to the divided jumper input; the lower divider resistor returns to GND.
+- Connected jumper common/selected pin 2 to the corresponding TS5A3157 NC input.
+- Kept the scaling network ahead of the 3.3 V TS5A3157 switch.
+- Aligned affected sensor connector, TS5A3157 and ADS1115 global labels/no-connect markers to symbol pin connection coordinates.
+- Updated board design specification, ICD, validation plan, README, analogue selection note, changelog and repository version.
+
+### Validation
+
+- Structural schematic text check: PASS (balanced parentheses and unique UUIDs).
+- New component references and signal-net labels: present in source.
+- KiCad CLI parser/open: NOT RUN.
+- ERC: NOT RUN.
+- Netlist: NOT GENERATED / NOT VERIFIED.
+- PCB layout/routing: NOT IMPLEMENTED.
+- DRC: NOT RUN.
+- Bench verification of actual sensor output range, divider loading, ADC settling and accuracy: NOT RUN.
+- No electrical correctness or fabrication-readiness claim is made.
+
+### Engineering note
+
+The divider values are deliberately provisional and can be changed during component selection or tuning. Their exact values, source loading and settling performance are validation/tuning items; they are not blockers to progressing the schematic and PCB design.

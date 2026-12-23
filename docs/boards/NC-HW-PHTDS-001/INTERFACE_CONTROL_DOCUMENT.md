@@ -2,7 +2,7 @@
 
 - **Document ID:** NC-ICD-PHTDS-001
 - **Board ID:** NC-HW-PHTDS-001
-- **Revision:** 0.3
+- **Revision:** 0.4
 - **Status:** Draft — connector-level details incomplete
 
 ## 1. Purpose
@@ -31,7 +31,7 @@ Record known electrical and logical interfaces between the combined pH/TDS board
 
 ## 3. Analogue input range selection
 
-Two local configuration jumpers are required and do not consume controller GPIOs:
+Two local configuration jumpers are implemented in the schematic and do not consume controller GPIOs:
 
 | Reference | Channel | Pins 1–2 | Pins 2–3 | Selected output |
 |---|---|---|---|---|

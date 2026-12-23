@@ -1,7 +1,7 @@
 # pH + TDS Combined Board — Validation Plan
 
 - **Board ID:** NC-HW-PHTDS-001
-- **Revision:** 0.3
+- **Revision:** 0.4
 - **Status:** Planning; no validation executed
 
 ## Schematic draft checks
@@ -45,8 +45,8 @@
 
 ## Selectable analogue input checks
 
-- [ ] Add JP-PH and JP-TDS 1×3, 2.54 mm headers to the schematic and PCB.
-- [ ] Add one 18 kΩ / 22 kΩ, 1% divider per channel, ahead of the TS5A3157.
+- [x] Add JP-PH and JP-TDS 1×3, 2.54 mm headers to the schematic source (PCB placement pending).
+- [x] Add one 18 kΩ / 22 kΩ, 1% divider per channel, ahead of the TS5A3157 in the schematic source.
 - [ ] Verify jumper pin mapping: 1–2 DIRECT; 2–3 DIVIDED; pin 2 is the selected output.
 - [ ] Verify the sensor output is no more than 3.0 V before permitting DIRECT mode.
 - [ ] Verify the divided path remains below 3.3 V for the documented worst-case sensor output, including resistor tolerance.
@@ -85,4 +85,4 @@ The first run is required to establish whether the current draft passes. No pass
 |---|---|---|---|---|---|
 | 2026-12-23 | GitHub source review | Source SHAs listed in design specification | Requirements review | Completed; unresolved items retained | Design specification and ICD |
 
-The source file received a structural text check (balanced parentheses and unique UUIDs) only. The analogue scaling architecture is documented, but its jumper/divider components have not yet been added to the KiCad schematic. This is not a KiCad parser or electrical check. KiCad ERC/DRC and physical checks remain **NOT RUN**.
+The schematic source received a structural text check (balanced parentheses and unique UUIDs), and the new jumper/divider instances and their global signal labels are present. This is not a KiCad parser, netlist or electrical check. KiCad ERC/DRC and physical checks remain **NOT RUN**.

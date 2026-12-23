@@ -140,3 +140,22 @@ All notable repository changes are recorded here. Entries distinguish repository
 - Sensor supply voltage does not establish analogue output voltage.
 - The KiCad schematic has not yet been updated with the jumper/divider components. Netlist, ERC, PCB layout, DRC and bench validation remain pending.
 - No fabrication readiness or electrical validation is claimed.
+
+
+## [0.2.0-dev.8] — 2026-12-23
+
+### Implemented
+- Added JP-PH and JP-TDS as independent 1×3, 2.54 mm jumper headers in the KiCad schematic.
+- Added R9/R11=18 kΩ and R10/R12=22 kΩ, 1%, as provisional 0603 divider components.
+- Added separate RAW, DIVIDED and SELECTED nets for each sensor channel.
+- Routed each selected jumper output to the corresponding TS5A3157 input through global-net labels; the divider is upstream of the analogue switch.
+- Aligned the affected sensor connector, TS5A3157 and ADS1115 signal labels to their symbol pin connection coordinates.
+- Updated board design revision to 0.6 and the interface/validation documents.
+
+### Validation and limitations
+- Schematic text structural check passed: balanced parentheses and unique UUIDs.
+- KiCad application parse, ERC and netlist generation: NOT RUN.
+- PCB placement/routing and DRC: NOT IMPLEMENTED / NOT RUN.
+- Bench validation of sensor output ranges, divider loading and settling: NOT RUN.
+- Divider resistor values remain provisional and are intentionally tunable; these measurements are validation/tuning tasks, not blockers to continuing schematic and PCB design.
+- No fabrication readiness or electrical correctness claim is made.

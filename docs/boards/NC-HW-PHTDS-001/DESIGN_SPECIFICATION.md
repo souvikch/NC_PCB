@@ -1,7 +1,7 @@
 # pH + TDS Combined Measurement Board — Design Specification
 
 - **Board ID:** NC-HW-PHTDS-001
-- **Design revision:** 0.5
+- **Design revision:** 0.6
 - **Lifecycle:** Design in progress
 - **Repository:** `souvikch/NC_PCB`
 - **KiCad project:** `boards/NC-HW-PHTDS-001/ph-tds-combined`
@@ -165,7 +165,7 @@ The following are blocking schematic freeze and/or fabrication release:
 10. Differential negative/reference topology for each sensor.
 11. Input protection and RC values based on measured signal range/source impedance.
 12. Exact ADS1115 breakout module pin count/order, row spacing, board dimensions, hole locations and orientation.
-13. Board mounting, enclosure and connector placement constraints.\n14. Verify the pH/TDS divider loading, output range, settling and input fault behaviour; finalize resistor values and footprints.\n15. Add JP-PH/JP-TDS and divider components to the KiCad schematic, verify connectivity/netlist, then run ERC.
+13. Board mounting, enclosure and connector placement constraints.\n14. Verify the pH/TDS divider loading, output range, settling and input fault behaviour; finalize resistor values if measurements require tuning.\n15. Verify the new jumper/divider nets in KiCad, generate the netlist and run ERC.
 
 ## 11. Schematic implementation status
 

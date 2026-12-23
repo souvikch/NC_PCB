@@ -1,8 +1,8 @@
 # NC-HW-PHTDS-001 — Selectable Analogue Input Scaling
 
 - **Board:** NC-HW-PHTDS-001
-- **Design revision:** 0.5
-- **Status:** Design decision recorded; KiCad schematic implementation and validation pending
+- **Design revision:** 0.6
+- **Status:** Schematic source implementation committed; KiCad validation pending
 - **Applies to:** pH and TDS analogue output channels
 
 ## 1. Requirement
@@ -78,4 +78,4 @@ Silkscreen each jumper with **DIRECT** and **DIVIDED / 5V RANGE**. The latter is
 
 ## 6. Implementation status
 
-This document records the approved circuit topology and provisional resistor values. The existing KiCad schematic has not yet been modified to add these divider and jumper components. The schematic, netlist, ERC, footprint assignment, PCB layout and DRC must be updated and validated before fabrication. No electrical or manufacturing validation is claimed.
+The KiCad schematic source now contains JP-PH and JP-TDS (1×3, 2.54 mm headers), R9/R11=18 kΩ and R10/R12=22 kΩ (0603 footprints), with separate RAW, DIVIDED and SELECTED global nets. The sensor connector outputs feed the raw nets; jumper pin 2 feeds the corresponding TS5A3157 input. The divider is ahead of the TS5A3157. Component values remain provisional and can be changed without changing the architecture. Structural parenthesis/UUID checks passed. KiCad parse, ERC, netlist, PCB placement/routing, DRC and bench validation remain pending. No electrical or manufacturing validation is claimed.

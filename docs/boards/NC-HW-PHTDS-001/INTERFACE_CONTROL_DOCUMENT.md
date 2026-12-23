@@ -2,7 +2,7 @@
 
 - **Document ID:** NC-ICD-PHTDS-001
 - **Board ID:** NC-HW-PHTDS-001
-- **Revision:** 0.1
+- **Revision:** 0.2
 - **Status:** Draft — connector-level details incomplete
 
 ## 1. Purpose
@@ -60,7 +60,11 @@ These values are not to be treated as interchangeable. Before connecting the boa
 
 Connector manufacturer/series, contact count, pin numbering, mating-face orientation, cable type, wire colours, supply-current ratings and protection are not established by the source pinout. These must be specified before the schematic connector symbols are finalized.
 
-## 6. Source references
+## 6. Connector pitch standard
+
+The standard pitch for every connector mounted on this PCB is **2.54 mm (0.1 in)**. This applies to power, controller, sensor-module, I2C, ALERT/RDY and analog-isolation control connectors. The ADS1115 breakout module is mounted vertically through-hole and its header pitch is also 2.54 mm. No 2.50 mm-pitch connector is permitted in this design revision. Connector family, pin count, numbering and mating orientation remain subject to part selection and mechanical verification.
+
+## 7. Source references
 
 1. `souvikch/controller` — `docs/hardware/ph-tds-combined-board.md`, revision 0.1, blob SHA `cb3a023faa61fbdd2911f0d3237c374e4e5b567b`.
 2. `souvikch/controller` — `docs/hardware/controller-sensor-box-pinout-v1.0.md`, revision 1.0.3, blob SHA `984b3f8f6c2cee352e29f95c6c50404ce5c279ff`.

@@ -43,6 +43,18 @@
 - [ ] Generate Gerbers and drill files only after design review.
 - [ ] Independently inspect manufacturing outputs.
 
+## Selectable analogue input checks
+
+- [ ] Add JP-PH and JP-TDS 1×3, 2.54 mm headers to the schematic and PCB.
+- [ ] Add one 18 kΩ / 22 kΩ, 1% divider per channel, ahead of the TS5A3157.
+- [ ] Verify jumper pin mapping: 1–2 DIRECT; 2–3 DIVIDED; pin 2 is the selected output.
+- [ ] Verify the sensor output is no more than 3.0 V before permitting DIRECT mode.
+- [ ] Verify the divided path remains below 3.3 V for the documented worst-case sensor output, including resistor tolerance.
+- [ ] Verify each module tolerates the approximately 40 kΩ divider load.
+- [ ] Verify ADS1115 settling, conversion accuracy and TS5A3157 leakage with approximately 9.9 kΩ divider Thevenin resistance.
+- [ ] Verify the raw 5 V-range signal cannot reach the TS5A3157 or ADS1115 in DIVIDED mode.
+- [ ] Record bench measurements for both channels and both jumper positions.
+
 ## Bench checks
 
 - [ ] Verify power-branch polarity and current limiting.
@@ -73,4 +85,4 @@ The first run is required to establish whether the current draft passes. No pass
 |---|---|---|---|---|---|
 | 2026-12-23 | GitHub source review | Source SHAs listed in design specification | Requirements review | Completed; unresolved items retained | Design specification and ICD |
 
-The source file received a structural text check (balanced parentheses and unique UUIDs) only. This is not a KiCad parser or electrical check. KiCad ERC/DRC and physical checks remain **NOT RUN**.
+The source file received a structural text check (balanced parentheses and unique UUIDs) only. The analogue scaling architecture is documented, but its jumper/divider components have not yet been added to the KiCad schematic. This is not a KiCad parser or electrical check. KiCad ERC/DRC and physical checks remain **NOT RUN**.

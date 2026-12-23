@@ -215,3 +215,40 @@ This audit entry records implementation activity only; it does not certify elect
 - `a2ec78611efc8edd63c3467a9d44029dfdaf6ab8` — board validation documentation update.
 
 Repository version and changelog updates are committed after the workflow and validation-plan changes.
+
+
+---
+
+## Audit entry — NCPCB-AUD-0005
+
+- **Date:** 2026-12-23
+- **Repository:** `souvikch/NC_PCB`
+- **Target branch:** `main`
+- **Board:** NC-HW-PHTDS-001
+- **Board design revision:** 0.4
+- **Repository development version:** 0.2.0-dev.4
+- **Operation:** Standardize all PCB connector pitch to 2.54 mm and record mechanical constraints
+- **Status:** Documentation updated; CAD footprint/layout changes not yet made
+
+### Change authorization and decision
+
+The owner directed that 2.54 mm be the standard pitch. This supersedes the previous 2.50 mm pitch requirement for non-ADC connectors. The 2.54 mm ADS1115 breakout header remains unchanged and is included in the common standard.
+
+### Changes made
+
+- Updated `docs/boards/NC-HW-PHTDS-001/DESIGN_SPECIFICATION.md` to record 2.54 mm pitch for all connectors, vertical through-hole ADS1115 breakout mounting, dual-layer construction and a maximum 63.5 × 38.1 mm board outline.
+- Updated `docs/boards/NC-HW-PHTDS-001/INTERFACE_CONTROL_DOCUMENT.md` to establish 2.54 mm as the connector pitch standard.
+- Updated `docs/boards/NC-HW-PHTDS-001/VALIDATION.md` with pitch, module geometry and mechanical-envelope checks.
+- Updated repository version and changelog.
+
+### Validation and limitations
+
+- Documentation consistency update: completed in this commit set.
+- Existing CAD connector symbols/footprints and schematic: not changed by this documentation-only milestone.
+- Exact ADS1115 breakout module pin count/order, row spacing, outline, hole locations and insertion orientation: NOT VERIFIED.
+- PCB placement/routing, ERC, DRC, mechanical fit and hardware tests: NOT RUN.
+- No fabrication readiness is claimed.
+
+### Commit evidence
+
+Commit SHAs are the GitHub commits created for the documentation updates and are authoritative in repository history.

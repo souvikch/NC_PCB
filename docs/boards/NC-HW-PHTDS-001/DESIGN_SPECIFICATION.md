@@ -1,7 +1,7 @@
 # pH + TDS Combined Measurement Board — Design Specification
 
 - **Board ID:** NC-HW-PHTDS-001
-- **Design revision:** 0.3
+- **Design revision:** 0.4
 - **Lifecycle:** Design in progress
 - **Repository:** `souvikch/NC_PCB`
 - **KiCad project:** `boards/NC-HW-PHTDS-001/ph-tds-combined`
@@ -125,6 +125,16 @@ Differential inputs must satisfy ADS1115 input absolute maximum, common-mode and
 - Mark connector polarity, pin 1 and component orientation.
 - Prefer hand-assembly-friendly spacing and footprints for the first prototype.
 
+## 9A. Mechanical and connector standard
+
+- PCB maximum outline: 63.5 × 38.1 mm (2.5 × 1.5 in).
+- PCB stack-up: dual copper layers.
+- Standard pitch for **all board connectors**: 2.54 mm (0.1 in), including controller, sensor-module, power, I2C, ALERT/RDY and external-control connectors.
+- ADS1115 breakout module: vertical through-hole mounting; its header pitch is 2.54 mm and therefore follows the same board standard.
+- Do not introduce 2.50 mm-pitch connectors in this design.
+- The exact ADS1115 breakout module pin count/order, row spacing, module outline, hole positions and insertion orientation remain unverified. The footprint must not be finalized from a generic product image; obtain a dimensioned drawing or physical measurements first.
+- Confirm the exact mating connector series, pin numbering, body dimensions, insertion direction and edge clearances before PCB placement.
+
 ## 10. Open engineering items
 
 The following are blocking schematic freeze and/or fabrication release:
@@ -139,7 +149,8 @@ The following are blocking schematic freeze and/or fabrication release:
 9. ALERT/RDY pull-up strategy and electrical interface.
 10. Differential negative/reference topology for each sensor.
 11. Input protection and RC values based on measured signal range/source impedance.
-12. Board outline, mounting, enclosure and connector placement constraints.
+12. Exact ADS1115 breakout module pin count/order, row spacing, board dimensions, hole locations and orientation.
+13. Board mounting, enclosure and connector placement constraints.
 
 ## 11. Schematic implementation status
 

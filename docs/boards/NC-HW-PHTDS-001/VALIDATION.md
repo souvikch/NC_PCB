@@ -1,7 +1,7 @@
 # pH + TDS Combined Board — Validation Plan
 
 - **Board ID:** NC-HW-PHTDS-001
-- **Revision:** 0.4
+- **Revision:** 0.5
 - **Status:** Planning; no validation executed
 
 ## Schematic draft checks
@@ -73,11 +73,12 @@ GitHub Actions workflow: [KiCad ERC](../../.github/workflows/kicad-erc.yml)
 
 - Runs on pushes and pull requests that change KiCad schematic/project/library files, and supports manual dispatch.
 - Uses the KiCad CLI installed on an Ubuntu 24.04 GitHub-hosted runner.
+- Installs KiCad 10.0 from the official KiCad stable PPA; Ubuntu 24.04's base repository provides KiCad 7.0.11, whose CLI does not implement the sch erc subcommand.
 - Runs ERC with all severities enabled and `--exit-code-violations`; any reported violation makes the job fail.
 - Uploads `erc-report.rpt` as a workflow artifact for 90 days, including when ERC fails.
 - This workflow validates the pH/TDS schematic only. It does not run PCB DRC, footprint checks, simulation or hardware tests.
 
-The first run is required to establish whether the current draft passes. No passing status is claimed until GitHub Actions executes it successfully.
+Run #2 (commit 00a9947d0da52a5c269a9e35fd716724de008dba) failed before schematic analysis because the runner installed KiCad 7.0.11 and its CLI rejected the sch erc subcommand. This was a CI toolchain mismatch, not an ERC result. The workflow now installs KiCad 10.0; a new run is required. No ERC pass is claimed.
 
 ## Execution record
 

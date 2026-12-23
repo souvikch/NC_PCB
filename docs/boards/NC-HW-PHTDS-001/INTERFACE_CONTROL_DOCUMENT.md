@@ -2,7 +2,7 @@
 
 - **Document ID:** NC-ICD-PHTDS-001
 - **Board ID:** NC-HW-PHTDS-001
-- **Revision:** 0.2
+- **Revision:** 0.3
 - **Status:** Draft — connector-level details incomplete
 
 ## 1. Purpose
@@ -29,7 +29,18 @@ Record known electrical and logical interfaces between the combined pH/TDS board
 | LOGIC_3V3 | Output | ADC and analog switch supply | 3.3 V nominal |
 | GND | Reference | Common ground | Grounding/return plan pending review |
 
-## 3. ALERT/RDY connector
+## 3. Analogue input range selection
+
+Two local configuration jumpers are required and do not consume controller GPIOs:
+
+| Reference | Channel | Pins 1–2 | Pins 2–3 | Selected output |
+|---|---|---|---|---|
+| JP-PH | pH | DIRECT, verified 0–3.0 V max | DIVIDED, verified up to 5.5 V max | TS5A3157 pH input |
+| JP-TDS | TDS | DIRECT, verified 0–3.0 V max | DIVIDED, verified up to 5.5 V max | TS5A3157 TDS input |
+
+Each divided path uses a provisional 18 kΩ / 22 kΩ, 1% divider (nominal 0.55 ratio). The divider must precede the TS5A3157. Sensor output range, source impedance and the permanent approximately 40 kΩ divider load must be verified before values are frozen. The jumper selects signal scaling, not sensor supply voltage. See [ANALOG_INPUT_SELECTION.md](ANALOG_INPUT_SELECTION.md).
+
+## 4. ALERT/RDY connector
 
 The schematic exposes both ADS1115 open-drain ALERT/RDY outputs on a dedicated connector:
 - Pin 1: `PH_ADC_ALERT_RDY` (source pinout GPIO16 / ADC 1 interrupt).
@@ -39,7 +50,7 @@ The schematic exposes both ADS1115 open-drain ALERT/RDY outputs on a dedicated c
 
 Each ALERT/RDY net has a 10 kΩ pull-up placeholder to `LOGIC_3V3_IN`. Confirm the controller input voltage tolerance and pull-up requirements before wiring.
 
-## 4. Voltage domains
+## 5. Voltage domains
 
 The Sensor Box pinout document records:
 - 12 VDC Sensor Box input.
@@ -56,15 +67,15 @@ These values are not to be treated as interchangeable. Before connecting the boa
 - Decide whether level translation or separate rails are required.
 - Confirm the ground reference and cable return path.
 
-## 5. Connector definition status
+## 6. Connector definition status
 
 Connector manufacturer/series, contact count, pin numbering, mating-face orientation, cable type, wire colours, supply-current ratings and protection are not established by the source pinout. These must be specified before the schematic connector symbols are finalized.
 
-## 6. Connector pitch standard
+## 7. Connector pitch standard
 
 The standard pitch for every connector mounted on this PCB is **2.54 mm (0.1 in)**. This applies to power, controller, sensor-module, I2C, ALERT/RDY and analog-isolation control connectors. The ADS1115 breakout module is mounted vertically through-hole and its header pitch is also 2.54 mm. No 2.50 mm-pitch connector is permitted in this design revision. Connector family, pin count, numbering and mating orientation remain subject to part selection and mechanical verification.
 
-## 7. Source references
+## 8. Source references
 
 1. `souvikch/controller` — `docs/hardware/ph-tds-combined-board.md`, revision 0.1, blob SHA `cb3a023faa61fbdd2911f0d3237c374e4e5b567b`.
 2. `souvikch/controller` — `docs/hardware/controller-sensor-box-pinout-v1.0.md`, revision 1.0.3, blob SHA `984b3f8f6c2cee352e29f95c6c50404ce5c279ff`.

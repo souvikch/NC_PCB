@@ -427,7 +427,7 @@ The divider values are deliberately provisional and can be changed during compon
 - **Board design revision:** 0.6
 - **Repository development version:** 0.2.0-dev.9
 - **Operation:** Correct KiCad ERC CI toolchain version
-- **Status:** Workflow updated; rerun pending
+- **Status:** Workflow updated; run #3 in progress
 
 ### Evidence
 
@@ -441,7 +441,7 @@ GitHub Actions run #2 for schematic commit 00a9947d0da52a5c269a9e35fd716724de008
 
 ### Validation
 
-- Workflow YAML content updated; GitHub Actions rerun pending.
+- Workflow YAML content updated. GitHub Actions run #3 (ID 51267718528) started; KiCad installation is in progress.
 - ERC: NOT YET EXECUTED WITH THE CORRECT CLI.
 - Schematic parser/netlist: NOT VERIFIED.
 - PCB DRC and bench validation: NOT RUN.

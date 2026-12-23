@@ -165,7 +165,9 @@ The following are blocking schematic freeze and/or fabrication release:
 10. Differential negative/reference topology for each sensor.
 11. Input protection and RC values based on measured signal range/source impedance.
 12. Exact ADS1115 breakout module pin count/order, row spacing, board dimensions, hole locations and orientation.
-13. Board mounting, enclosure and connector placement constraints.\n14. Verify the pH/TDS divider loading, output range, settling and input fault behaviour; finalize resistor values if measurements require tuning.\n15. Verify the new jumper/divider nets in KiCad, generate the netlist and run ERC.
+13. Board mounting, enclosure and connector placement constraints.
+14. Verify the pH/TDS divider loading, output range, settling and input fault behaviour; finalize resistor values if measurements require tuning.
+15. Verify the new jumper/divider nets in KiCad, generate the netlist and run ERC.
 
 ## 11. Schematic implementation status
 

@@ -318,3 +318,53 @@ Commit SHAs are the GitHub commits created for the documentation updates and are
 - Values were transcribed from the user-provided specifications.
 - PCB size has not been independently measured against the physical module.
 - No schematic, footprint, PCB layout, ERC, DRC, bench or manufacturing validation was performed.
+
+
+---
+
+## Audit entry — NCPCB-AUD-0008
+
+- **Date:** 2026-12-23
+- **Repository:** `souvikch/NC_PCB`
+- **Target branch:** `main`
+- **Board:** NC-HW-PHTDS-001
+- **Board design revision:** 0.5
+- **Repository development version:** 0.2.0-dev.7
+- **Operation:** Specify independent selectable analogue input scaling for pH and TDS
+- **Status:** Design architecture documented; KiCad schematic implementation pending
+
+### Change authorization and design decision
+
+The owner approved a jumper-selectable direct or attenuated analogue path for each sensor channel. This selection is for analogue signal scaling only; it does not select the sensor supply voltage and does not require I²C level translation.
+
+### Changes recorded
+
+- Added `docs/boards/NC-HW-PHTDS-001/ANALOG_INPUT_SELECTION.md`.
+- Updated the board design specification to revision 0.5.
+- Updated the interface control document to revision 0.3.
+- Updated board README and validation checklist.
+- Updated repository version and changelog.
+- Defined independent 1×3, 2.54 mm jumpers: pins 1–2 DIRECT; pins 2–3 DIVIDED.
+- Defined provisional 18 kΩ / 22 kΩ, 1% divider values (nominal ratio 0.55) per channel.
+- Required the divider and selector to precede the 3.3 V TS5A3157 analogue switch.
+
+### Engineering rationale and limitations
+
+- DIRECT mode is permitted only when the sensor output is verified to remain at or below 3.0 V.
+- DIVIDED mode is intended for verified sensor outputs up to 5.5 V; nominal output at 5.5 V is 3.025 V.
+- The divider permanently loads the sensor output by approximately 40 kΩ; module drive capability must be checked.
+- The divider node has approximately 9.9 kΩ Thevenin resistance; ADC settling and accuracy must be verified.
+- Sensor output range, source impedance, transient behaviour and exact sensor module revisions remain to be confirmed.
+- The KiCad schematic has not been modified to include JP-PH, JP-TDS or the four divider resistors. No netlist or electrical connectivity claim is made.
+- ERC, DRC, footprint checks, PCB layout, bench testing and manufacturing validation were not run.
+
+### Validation
+
+- Documentation content and cross-references updated.
+- Divider arithmetic reviewed: nominal ratio 22/(18+22)=0.55; 5.5 V input gives 3.025 V nominal.
+- KiCad parser/ERC: NOT RUN.
+- Netlist: NOT GENERATED.
+- PCB/DRC: NOT IMPLEMENTED / NOT RUN.
+- Bench validation: NOT RUN.
+
+This entry records the design decision and documentation changes only. It does not certify electrical correctness or fabrication readiness.

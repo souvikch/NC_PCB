@@ -159,3 +159,15 @@ All notable repository changes are recorded here. Entries distinguish repository
 - Bench validation of sensor output ranges, divider loading and settling: NOT RUN.
 - Divider resistor values remain provisional and are intentionally tunable; these measurements are validation/tuning tasks, not blockers to continuing schematic and PCB design.
 - No fabrication readiness or electrical correctness claim is made.
+
+
+## [0.2.0-dev.9] — 2026-12-23
+
+### Changed
+- Corrected the KiCad ERC workflow to install KiCad 10.0 from the official stable PPA on Ubuntu 24.04.
+- Added an explicit kicad-cli sch erc --help capability check before running ERC.
+
+### Validation and limitations
+- Run #2 failed because Ubuntu's base repository installed KiCad 7.0.11, whose CLI supports schematic export but not the sch erc subcommand.
+- The failure occurred before schematic parsing/ERC and is classified as a CI toolchain mismatch, not an electrical-rule result.
+- The updated workflow requires a fresh GitHub Actions run; ERC result remains pending.

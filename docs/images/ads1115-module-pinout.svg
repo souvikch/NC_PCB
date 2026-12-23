@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620">
+<rect width="960" height="620" fill="#f7f9fc"/>
+<text x="42" y="52" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#172b4d">ADS1115 breakout module — pinout</text>
+<text x="42" y="82" font-family="Arial,sans-serif" font-size="16" fill="#52637a">Pin order transcribed from the supplied module photograph; confirm silkscreen before wiring.</text>
+<rect x="75" y="120" width="310" height="440" rx="28" fill="#183f70" stroke="#102e54" stroke-width="5"/>
+<circle cx="118" cy="164" r="19" fill="#f7f9fc"/><circle cx="342" cy="516" r="19" fill="#f7f9fc"/>
+<rect x="190" y="180" width="82" height="70" rx="8" fill="#101820" stroke="#b7c5d7" stroke-width="4"/>
+<text x="231" y="220" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#fff">ADS1115</text>
+<text x="230" y="278" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#dce8f6">16-bit ADC + PGA</text>
+<g font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#fff">
+<text x="140" y="145">A3</text><text x="140" y="187">A2</text><text x="140" y="229">A1</text><text x="140" y="271">A0</text>
+<text x="120" y="313">ALRT</text><text x="120" y="355">ADDR</text><text x="120" y="397">SDA</text><text x="120" y="439">SCL</text><text x="120" y="481">GND</text><text x="120" y="523">VDD</text>
+</g>
+<g fill="#f4f7fb" stroke="#c4d3e4" stroke-width="2">
+<rect x="290" y="123" width="52" height="26" rx="13"/><rect x="290" y="165" width="52" height="26" rx="13"/>
+<rect x="290" y="207" width="52" height="26" rx="13"/><rect x="290" y="249" width="52" height="26" rx="13"/>
+<rect x="290" y="291" width="52" height="26" rx="13"/><rect x="290" y="333" width="52" height="26" rx="13"/>
+<rect x="290" y="375" width="52" height="26" rx="13"/><rect x="290" y="417" width="52" height="26" rx="13"/>
+<rect x="290" y="459" width="52" height="26" rx="13"/><rect x="290" y="501" width="52" height="26" rx="13"/>
+</g>
+<g stroke="#e15b4f" stroke-width="2.5" fill="none">
+<path d="M342 136 H430"/><path d="M342 178 H430"/><path d="M342 220 H430"/><path d="M342 262 H430"/>
+<path d="M342 304 H430"/><path d="M342 346 H430"/><path d="M342 388 H430"/><path d="M342 430 H430"/><path d="M342 472 H430"/><path d="M342 514 H430"/>
+</g>
+<g font-family="Arial,sans-serif" fill="#172b4d">
+<text x="452" y="143" font-size="20" font-weight="700">A3 — Analog input 3</text>
+<text x="452" y="185" font-size="20" font-weight="700">A2 — Analog input 2</text>
+<text x="452" y="227" font-size="20" font-weight="700">A1 — Analog input 1</text>
+<text x="452" y="269" font-size="20" font-weight="700">A0 — Analog input 0</text>
+<text x="452" y="311" font-size="20" font-weight="700">ALRT — Alert / conversion ready</text>
+<text x="452" y="353" font-size="20" font-weight="700">ADDR — I²C address selection</text>
+<text x="452" y="395" font-size="20" font-weight="700">SDA — I²C data</text>
+<text x="452" y="437" font-size="20" font-weight="700">SCL — I²C clock</text>
+<text x="452" y="479" font-size="20" font-weight="700">GND — Ground</text>
+<text x="452" y="521" font-size="20" font-weight="700">VDD — 2.0 to 5.5 V supply</text>
+</g>
+<rect x="430" y="548" width="485" height="48" rx="8" fill="#fff2d8" stroke="#d9a441"/>
+<text x="448" y="578" font-family="Arial,sans-serif" font-size="15" fill="#6d4b12">Board pin labels/order are module-specific; IC pinout is different.</text>
+</svg>

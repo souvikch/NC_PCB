@@ -123,3 +123,20 @@ All notable repository changes are recorded here. Entries distinguish repository
 - Specifications were transcribed from the user-provided product details.
 - PCB dimensions remain product-listing data and should be checked against the physical breakout before footprint release.
 - No schematic, footprint, PCB layout, ERC, DRC or bench validation was performed.
+
+
+## [0.2.0-dev.7] — 2026-12-23
+
+### Added
+- Defined independent DIRECT/DIVIDED analogue input selection for pH and TDS.
+- Specified 1×3, 2.54 mm jumper headers with pins 1–2 for DIRECT and pins 2–3 for DIVIDED.
+- Recorded provisional 18 kΩ / 22 kΩ, 1% divider values (nominal ratio 0.55) and placement ahead of each TS5A3157.
+- Added analogue input selection interface and validation requirements.
+
+### Engineering notes and limitations
+- DIRECT mode is permitted only after verifying sensor output does not exceed 3.0 V.
+- DIVIDED mode is intended for verified outputs up to 5.5 V; nominal divided output at 5.5 V is 3.025 V.
+- Each divider permanently loads its sensor output by approximately 40 kΩ; source drive capability and settling must be verified.
+- Sensor supply voltage does not establish analogue output voltage.
+- The KiCad schematic has not yet been updated with the jumper/divider components. Netlist, ERC, PCB layout, DRC and bench validation remain pending.
+- No fabrication readiness or electrical validation is claimed.

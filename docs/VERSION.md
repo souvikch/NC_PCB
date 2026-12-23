@@ -1,17 +1,17 @@
 # Repository Version
 
 - **Repository:** souvikch/NC_PCB
-- **Version:** 0.2.0-dev.4
-- **Status:** Development — connector pitch standard updated to 2.54 mm
+- **Version:** 0.2.0-dev.5
+- **Status:** Development — ADS1115 module technical documentation added
 - **Effective date:** 2026-12-23
 
 ## Scope of this version
 
-Version 0.2.0-dev.4 standardizes all NC-HW-PHTDS-001 board connectors at 2.54 mm pitch, including the vertical through-hole ADS1115 breakout header. It also records the 63.5 × 38.1 mm maximum outline and dual-layer construction constraint. Exact breakout-module geometry remains pending verification.
+Version 0.2.0-dev.5 adds a technical reference for the ADS1115 breakout module, including a module pinout illustration, I²C interface and address selection, PGA scaling, electrical limits, ESP32/Wemos example wiring, input conditioning and PCB integration checks.
 
-The prior development milestone (0.2.0-dev.3) added a GitHub Actions workflow that installs KiCad CLI on Ubuntu 24.04, runs schematic ERC for NC-HW-PHTDS-001 on relevant pushes and pull requests, fails the job on reported ERC violations, and uploads the report as a workflow artifact.
+The breakout module has not been bench-characterized. Exact module geometry, onboard pull-ups, address strap implementation and other board-specific details remain pending inspection. No schematic, footprint, PCB layout, ERC, DRC or manufacturing validation is claimed.
 
-The workflow has been committed but its first hosted execution has not yet been observed. No ERC pass is claimed.
+The prior development milestone (0.2.0-dev.4) standardized all NC-HW-PHTDS-001 board connectors at 2.54 mm pitch and recorded the board mechanical envelope.
 
 ## Version update rule
 

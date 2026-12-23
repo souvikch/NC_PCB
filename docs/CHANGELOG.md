@@ -83,3 +83,17 @@ All notable repository changes are recorded here. Entries distinguish repository
 - Workflow source committed and reviewed for expected triggers, CLI invocation and report artifact handling.
 - GitHub-hosted workflow execution: pending.
 - ERC result: pending first CI run; no pass claimed.
+
+
+## [0.2.0-dev.4] — 2026-12-23
+
+### Changed
+- Standardized the pitch of every NC-HW-PHTDS-001 PCB connector to 2.54 mm (0.1 in), superseding the earlier 2.50 mm connector requirement.
+- Confirmed the vertical through-hole ADS1115 breakout header uses the same 2.54 mm pitch.
+- Recorded the dual-layer PCB requirement and maximum outline of 63.5 × 38.1 mm in the board mechanical specification.
+
+### Validation and limitations
+- Documentation and design constraints updated only.
+- Exact ADS1115 breakout pin order, row spacing, module outline, hole positions and insertion orientation remain unverified; footprint release is blocked pending those dimensions.
+- No schematic, footprint or PCB layout was changed in this milestone.
+- ERC, DRC, mechanical fit and hardware validation: NOT RUN.

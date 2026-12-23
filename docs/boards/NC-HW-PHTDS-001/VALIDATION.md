@@ -1,7 +1,7 @@
 # pH + TDS Combined Board — Validation Plan
 
 - **Board ID:** NC-HW-PHTDS-001
-- **Revision:** 0.1
+- **Revision:** 0.2
 - **Status:** Planning; no validation executed
 
 ## Schematic draft checks
@@ -17,6 +17,9 @@
 ## Design-stage checks
 
 - [ ] Verify exact manufacturer datasheets and package drawings for ADS1115, TS5A3157 and AO3407A-HXY.
+- [ ] Verify that every board connector footprint uses 2.54 mm pitch; reject 2.50 mm-pitch connector footprints.
+- [ ] Verify the vertical through-hole ADS1115 breakout header pitch is 2.54 mm and confirm pin count/order, row spacing, module outline and insertion orientation before footprint release.
+- [ ] Verify the 63.5 × 38.1 mm maximum board outline and dual-layer stack-up against enclosure/mounting constraints.
 - [ ] Verify every symbol pin number against the datasheet.
 - [ ] Verify every footprint pad number against the manufacturer land pattern.
 - [ ] Verify sensor module voltage, current, analog output range and source impedance.

@@ -78,7 +78,7 @@ GitHub Actions workflow: [KiCad ERC](../../.github/workflows/kicad-erc.yml)
 - Uploads `erc-report.rpt` as a workflow artifact for 90 days, including when ERC fails.
 - This workflow validates the pH/TDS schematic only. It does not run PCB DRC, footprint checks, simulation or hardware tests.
 
-Run #2 (commit 00a9947d0da52a5c269a9e35fd716724de008dba) failed before schematic analysis because the runner installed KiCad 7.0.11 and its CLI rejected the sch erc subcommand. This was a CI toolchain mismatch, not an ERC result. The workflow now installs KiCad 10.0; a new run is required. No ERC pass is claimed.
+Run #2 (commit 00a9947d0da52a5c269a9e35fd716724de008dba) failed before schematic analysis because the runner installed KiCad 7.0.11 and its CLI rejected the sch erc subcommand. This was a CI toolchain mismatch, not an ERC result. The workflow now installs KiCad 10.0. Run #3 (ID 51267718528) has started; the install step is still in progress and ERC has not yet executed. No ERC pass is claimed.
 
 ## Execution record
 

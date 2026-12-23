@@ -1,7 +1,7 @@
 # pH + TDS Combined Measurement Board — Design Specification
 
 - **Board ID:** NC-HW-PHTDS-001
-- **Design revision:** 0.4
+- **Design revision:** 0.5
 - **Lifecycle:** Design in progress
 - **Repository:** `souvikch/NC_PCB`
 - **KiCad project:** `boards/NC-HW-PHTDS-001/ph-tds-combined`
@@ -30,7 +30,7 @@ This specification records confirmed design direction and separates it from unre
 
 ## 3. Power domains and protection
 
-The owner-selected nominal sensor-module rail is 3.3 V. The pH and TDS modules are specified in the project discussion as accepting 3.0–5.0 V. ADS1115 and TS5A3157 devices use the 3.3 V logic rail.
+The owner-selected nominal sensor-module rail remains 3.3 V for this design revision. The owner has confirmed that both selected sensor modules support a 3.0–5.0 V supply; the exact module output characteristics and loaded current still require confirmation. ADS1115 and TS5A3157 devices use the 3.3 V logic rail.
 
 The controller-to-sensor-box pinout separately records a 3.4 VDC I2C/GPIO interface and a 12 VDC sensor-box input converted to 3.4 VDC. These are not silently treated as interchangeable with the 3.3 V sensor/ADC rail. Confirm the actual connector voltage domains, pull-up voltage, and absolute-maximum ratings before wiring the interface.
 
@@ -114,6 +114,21 @@ Reserve ADS1115 AIN0/AIN1 for the future differential pair on each channel:
 
 Differential inputs must satisfy ADS1115 input absolute maximum, common-mode and selected PGA differential-range limits. Do not connect a bare pH electrode directly to the ADS1115; this board is intended to connect to the existing buffered sensor-module outputs.
 
+## 8A. Selectable analogue input scaling
+
+Provide independent 1×3, 2.54 mm-pitch shunt jumpers for pH and TDS. Each jumper selects DIRECT sensor output or a resistor-divider output. Use R_TOP=18 kΩ and R_BOTTOM=22 kΩ, both 1%, as provisional values; the nominal divider ratio is 0.55. The divider is placed before the TS5A3157 so the 3.3 V analogue switch never sees an unattenuated 5 V-range signal.
+
+- JP-PH pins 1–2: DIRECT; pins 2–3: DIVIDED.
+- JP-TDS pins 1–2: DIRECT; pins 2–3: DIVIDED.
+- Jumper pin 2 is the selected output routed to the corresponding TS5A3157 NC input.
+- DIRECT is permitted only when the sensor output is verified not to exceed 3.0 V.
+- DIVIDED is intended for verified sensor outputs up to 5.5 V; nominal output is 0.55× input.
+- Each divider permanently loads its sensor output by approximately 40 kΩ; verify the module can drive this load.
+- The divided node has approximately 9.9 kΩ Thevenin resistance. Confirm settling and accuracy with the ADS1115 and TS5A3157 before release.
+- Sensor supply voltage does not determine which jumper position is safe. Select by measured/documented analogue output range.
+
+See [ANALOG_INPUT_SELECTION.md](ANALOG_INPUT_SELECTION.md) for the circuit definition and validation requirements.
+
 ## 9. Layout requirements
 
 - Keep analog traces short and away from switching, gate-drive and I2C edges.
@@ -138,7 +153,7 @@ Differential inputs must satisfy ADS1115 input absolute maximum, common-mode and
 ## 10. Open engineering items
 
 The following are blocking schematic freeze and/or fabrication release:
-1. Exact pH module manufacturer/model, connector and output characteristics.
+1. Exact Elecrow Crowtail pH module revision, connector and analogue output characteristics.
 2. Exact TDS module manufacturer/model, connector and output characteristics.
 3. Measured sensor rail and current in both operating and startup conditions.
 4. Confirmed 3.3 V versus 3.4 V voltage-domain interface and I2C pull-up rail.
@@ -150,7 +165,7 @@ The following are blocking schematic freeze and/or fabrication release:
 10. Differential negative/reference topology for each sensor.
 11. Input protection and RC values based on measured signal range/source impedance.
 12. Exact ADS1115 breakout module pin count/order, row spacing, board dimensions, hole locations and orientation.
-13. Board mounting, enclosure and connector placement constraints.
+13. Board mounting, enclosure and connector placement constraints.\n14. Verify the pH/TDS divider loading, output range, settling and input fault behaviour; finalize resistor values and footprints.\n15. Add JP-PH/JP-TDS and divider components to the KiCad schematic, verify connectivity/netlist, then run ERC.
 
 ## 11. Schematic implementation status
 

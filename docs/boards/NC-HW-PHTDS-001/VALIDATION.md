@@ -1,7 +1,7 @@
 # pH + TDS Combined Board — Validation Plan
 
 - **Board ID:** NC-HW-PHTDS-001
-- **Revision:** 0.2
+- **Revision:** 0.3
 - **Status:** Planning; no validation executed
 
 ## Schematic draft checks

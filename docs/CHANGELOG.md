@@ -111,3 +111,15 @@ All notable repository changes are recorded here. Entries distinguish repository
 - The supplied breakout module has not been bench-characterized.
 - Exact breakout header geometry, onboard pull-ups, ADDR strap implementation and other board-specific components remain to be verified on the purchased module.
 - No schematic, footprint, PCB layout, ERC, DRC or manufacturing validation was performed.
+
+
+## [0.2.0-dev.6] — 2026-12-23
+
+### Changed
+- Extended `docs/ADS1115_MODULE.md` with the supplied module and shipping specifications: model name, 2.0–5.5 V operating voltage, 28 × 16 mm PCB size, 2 g module weight, 5 g shipping weight and 9 × 8 × 5 cm shipping dimensions.
+- Clarified that shipping package dimensions and weight are not the module's physical dimensions or mass.
+
+### Validation and limitations
+- Specifications were transcribed from the user-provided product details.
+- PCB dimensions remain product-listing data and should be checked against the physical breakout before footprint release.
+- No schematic, footprint, PCB layout, ERC, DRC or bench validation was performed.

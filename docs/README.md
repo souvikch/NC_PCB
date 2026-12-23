@@ -19,6 +19,7 @@ This repository is the source of truth for NimbleController PCB and KiCad hardwa
 - [Changelog](CHANGELOG.md)
 - [Audit log](AUDIT.md)
 - [Repository structure and workflow](REPOSITORY_WORKFLOW.md)
+- [ADS1115 module technical reference](ADS1115_MODULE.md): pinout, electrical limits, PGA, I²C, microcontroller wiring, input conditioning and integration checks.
 
 ## Active board projects
 

@@ -19,7 +19,8 @@ This repository is the source of truth for NimbleController PCB and KiCad hardwa
 - [Changelog](CHANGELOG.md)
 - [Audit log](AUDIT.md)
 - [Repository structure and workflow](REPOSITORY_WORKFLOW.md)
-- [ADS1115 module technical reference](ADS1115_MODULE.md): pinout, electrical limits, PGA, I²C, microcontroller wiring, input conditioning and integration checks.\n- [pH/TDS analogue input selection](boards/NC-HW-PHTDS-001/ANALOG_INPUT_SELECTION.md): jumper-selectable direct and divided signal paths.
+- [ADS1115 module technical reference](ADS1115_MODULE.md): pinout, electrical limits, PGA, I²C, microcontroller wiring, input conditioning and integration checks.
+- [pH/TDS analogue input selection](boards/NC-HW-PHTDS-001/ANALOG_INPUT_SELECTION.md): jumper-selectable direct and divided signal paths.
 
 ## Active board projects
 

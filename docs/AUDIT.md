@@ -252,3 +252,44 @@ The owner directed that 2.54 mm be the standard pitch. This supersedes the previ
 ### Commit evidence
 
 Commit SHAs are the GitHub commits created for the documentation updates and are authoritative in repository history.
+
+
+---
+
+## Audit entry — NCPCB-AUD-0006
+
+- **Date:** 2026-12-23
+- **Repository:** `souvikch/NC_PCB`
+- **Target branch:** `main`
+- **Repository development version:** 0.2.0-dev.5
+- **Operation:** Add ADS1115 module technical documentation and pinout illustration
+- **Status:** Documentation committed; breakout characterization remains pending
+
+### Source basis
+- User-supplied photograph showing the ADS1115 breakout header labels and order.
+- Robu.in ADS1115 module product page: https://robu.in/product/ads1115-16-bit-adc-4-channel-programmable-gain-amplifier/
+- Texas Instruments ADS1113/ADS1114/ADS1115 datasheet, SBAS444: https://www.ti.com/lit/ds/symlink/ads1115.pdf
+- Texas Instruments application report SBAA565, I²C examples: https://www.ti.com/lit/an/sbaa565/sbaa565.pdf
+
+### Changes made
+- Added `docs/ADS1115_MODULE.md`.
+- Added `docs/images/ads1115-module-pinout.svg`.
+- Updated `docs/README.md` documentation index.
+- Updated `docs/VERSION.md` and `docs/CHANGELOG.md`.
+
+### Engineering notes and limitations
+- The pinout illustration follows the user-supplied photograph's top-to-bottom header order: A3, A2, A1, A0, ALRT, ADDR, SDA, SCL, GND, VDD.
+- IC-level electrical characteristics are distinguished from breakout-board implementation details.
+- The documentation explicitly notes that PGA full-scale range does not permit analog input voltage above the module supply.
+- Onboard I²C pull-ups, ALERT/RDY pull-up, address strap, regulators, level shifting and mechanical dimensions are not assumed; they require inspection or measurement of the actual module.
+- No KiCad schematic, footprint or PCB layout was modified.
+- ERC: NOT RUN.
+- DRC: NOT RUN.
+- Bench/electrical characterization: NOT RUN.
+- Mechanical fit and manufacturing validation: NOT RUN.
+- No fabrication readiness or accuracy claim is made.
+
+### Commit evidence
+- `47ec303be2c63bed74bb500d0b5c9dd7a0be5c31` — ADS1115 pinout SVG.
+- `76072438aa66e8fa53972ea1c21f02b3dcceca28` — ADS1115 module reference.
+- Subsequent documentation-index, version, changelog and audit commits are recorded in the GitHub history.
